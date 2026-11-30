@@ -1,31 +1,29 @@
-DB Docker Travel Equipment
+# DB Docker Travel Equipment
 
 Учебный проект по работе с базами данных и Docker.
 
-О проекте
+## О проекте
 
-В проекте будет создано приложение на Node.js для работы с базой данных PostgreSQL. Сначала приложение будет подготовлено и запущено отдельно, затем приложение и базу данных мы настроим для запуска через Docker Compose.
+Приложение предназначено для учета туристического снаряжения. Серверная часть написана на Node.js и использует PostgreSQL для хранения данных. Node.js и PostgreSQL запускаются вместе через Docker Compose.
 
-Технологии
+## Технологии
 
-Node.js
+- Node.js
+- Express
+- PostgreSQL
+- Sequelize
+- Docker
+- Docker Compose
 
-Express
+## Запуск
 
-PostgreSQL
+1. Установите Docker Desktop и дождитесь состояния Engine running.
+2. Скопируйте `.env.example` в `.env` и задайте локальный пароль базы данных.
+3. В корне проекта выполните `docker compose up --build -d`.
+4. Откройте `http://localhost:6868`.
 
-Sequelize
+## Структура
 
-Docker
-
-Docker Compose
-
-План работы
-
-Подготовить приложение на Node.js.
-
-Создать и подключить базу данных PostgreSQL.
-
-Настроить Docker для приложения и базы данных.
-
-Запустить приложение и базу данных через Docker Compose.
+- `app/` — сервер Node.js, настройки Sequelize и модель `equipment`.
+- `docker-compose.yml` — сервисы приложения и PostgreSQL.
+- `.env.example` — образец локальных переменных окружения.
