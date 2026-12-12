@@ -14,6 +14,15 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use("/api/categories", require("./routes/category.routes.js"));
+app.use("/api/equipment", require("./routes/equipment.routes.js"));
+app.use("/api/clients", require("./routes/client.routes.js"));
+app.use("/api/employees", require("./routes/employee.routes.js"));
+app.use("/api/price-lists", require("./routes/price-list.routes.js"));
+app.use("/api/price-list-items", require("./routes/price-list-item.routes.js"));
+app.use("/api/orders", require("./routes/customer-order.routes.js"));
+app.use("/api/order-items", require("./routes/order-item.routes.js"));
+
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to the Travel Equipment app." });
 });
