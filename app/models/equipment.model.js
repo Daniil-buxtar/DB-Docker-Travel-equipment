@@ -1,42 +1,13 @@
-module.exports = (sequelize, DataTypes) => {
-  return sequelize.define(
+module.exports = (sequelize, DataTypes) =>
+  sequelize.define(
     "Equipment",
     {
-      name: {
-        type: DataTypes.STRING(120),
-        allowNull: false,
-      },
-      category: {
-        type: DataTypes.STRING(80),
-        allowNull: false,
-      },
-      description: {
-        type: DataTypes.TEXT,
-        allowNull: true,
-      },
-      weightGrams: {
-        type: DataTypes.INTEGER,
-        field: "weight_grams",
-        allowNull: true,
-        validate: { min: 0 },
-      },
-      quantity: {
-        type: DataTypes.INTEGER,
-        allowNull: false,
-        defaultValue: 1,
-        validate: { min: 0 },
-      },
-      condition: {
-        type: DataTypes.STRING(30),
-        allowNull: false,
-        defaultValue: "good",
-        validate: {
-          isIn: [["new", "good", "worn", "needs_repair", "retired"]],
-        },
-      },
+      IdEquipment: { type: DataTypes.INTEGER, primaryKey: true, allowNull: false },
+      Article: { type: DataTypes.STRING(40), allowNull: false, unique: true },
+      Title: { type: DataTypes.STRING(150), allowNull: false },
+      IdCategory: { type: DataTypes.INTEGER, allowNull: false },
+      Manufacturer: { type: DataTypes.STRING(50), allowNull: false },
+      Description: { type: DataTypes.STRING(256), allowNull: true },
     },
-    {
-      tableName: "equipment",
-    },
+    { tableName: "Equipment", timestamps: false },
   );
-};

@@ -25,7 +25,7 @@ async function start() {
     await db.sequelize.authenticate();
     console.log("Connected to PostgreSQL.");
     await db.sequelize.sync();
-    console.log("Equipment table is ready.");
+    console.log("All database tables are ready.");
 
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}.`);
