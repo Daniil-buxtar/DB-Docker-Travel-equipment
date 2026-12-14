@@ -6,6 +6,9 @@ const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
   port: dbConfig.PORT,
   dialect: dbConfig.dialect,
   logging: false,
+  define: {
+    underscored: true,
+  },
   pool: dbConfig.pool,
 });
 
